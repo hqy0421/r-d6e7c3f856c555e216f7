@@ -73,6 +73,9 @@ export function createWorkspace(root, sample, storage) {
   }
 
   function change(entryId, field, value) {
+    const removalIndex = field === 'disposition' && session.filter !== 'all'
+      ? session.viewEntries.findIndex(entry => entry.id === entryId)
+      : -1;
     if (!session.update(entryId, field, value)) return;
     const original = session.group.entries.find(entry => entry.id === entryId);
     const entry = session.working(original);
@@ -82,6 +85,7 @@ export function createWorkspace(root, sample, storage) {
         sidebar.update();
       } else {
         repaint({keepScroll: true});
+        refocusView(removalIndex);
       }
       const label = displayStatus(value);
       inspector.activity.add(entryId + ' 标为' + label);
@@ -91,6 +95,19 @@ export function createWorkspace(root, sample, storage) {
     }
     inspector.update();
     handoff.refresh();
+  }
+
+  function refocusView(index) {
+    if (index < 0) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active !== document.documentElement) return;
+    const entries = session.viewEntries;
+    const target = entries[Math.min(index, entries.length - 1)];
+    if (target) {
+      focusEntry(sheet.grid, target.id, 'disposition');
+    } else {
+      sidebar.focusFilter();
+    }
   }
 
   function saveNote(entryId, value) {
@@ -149,7 +166,7 @@ export function createWorkspace(root, sample, storage) {
   }
 
   function approve() {
-    const counts = tally(session, session.viewEntries);
+    const counts = tally(session, session.group.entries);
     if (counts.pending || !counts.total) {
       notice.tell('仍有待定条目');
       return;

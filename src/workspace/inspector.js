@@ -6,7 +6,7 @@ import {button, element, empty, metric, panelTitle, text} from '../ui/dom.js';
 import {createActivity, createMessageCard} from '../ui/notice.js';
 
 function groupProgress(session, node, control) {
-  const counts = tally(session, session.viewEntries);
+  const counts = tally(session, session.group.entries);
   const reviewed = counts.total - counts.pending;
   node.replaceChildren(
     element('p', {class: 'progress-caption', dataset: {groupProgress: ''}},

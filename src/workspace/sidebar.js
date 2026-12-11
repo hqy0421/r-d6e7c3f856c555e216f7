@@ -127,5 +127,9 @@ export function createSidebar(session, callbacks) {
     index.replaceChildren(view);
   }
 
-  return {element: node, update};
+  function focusFilter() {
+    filterSelect.focus();
+  }
+
+  return {element: node, update, focusFilter};
 }
