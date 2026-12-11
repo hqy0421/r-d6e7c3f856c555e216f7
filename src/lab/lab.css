@@ -1,0 +1,97 @@
+@layer lab {
+  .lab {
+    margin-top: 13px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+    background: #fbfdfb;
+  }
+
+  .lab > .panel-title {
+    margin-bottom: 12px;
+  }
+
+  .lab-content {
+    display: grid;
+    align-items: start;
+    gap: 10px;
+  }
+
+  .lab-commands,
+  .budget-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 7px;
+  }
+
+  .budget-form {
+    padding: 7px 0 6px;
+    border-top: 1px solid var(--line);
+  }
+
+  .budget-form input {
+    max-width: 108px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .budget-state {
+    padding: 6px 5px;
+    color: var(--teal);
+    font-size: .81rem;
+    font-weight: 700;
+  }
+
+  .lab-reports {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .lab-report {
+    min-width: 0;
+    overflow-x: auto;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+  }
+
+  .lab-report:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .lab-report h3 {
+    margin-bottom: 8px;
+    font-size: .91rem;
+  }
+
+  .lab-report [data-lab-report] {
+    display: grid;
+    gap: 6px;
+  }
+
+  .lab-report p {
+    font-size: .83rem;
+  }
+
+  .lab-report .data-table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-lab-report="resources"] td:first-child {
+    max-width: 15em;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, monospace;
+  }
+
+  @media (max-width: 650px) {
+    .lab-reports {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lab-report:first-child {
+      grid-column: auto;
+    }
+  }
+}

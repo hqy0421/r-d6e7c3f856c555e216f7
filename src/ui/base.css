@@ -1,0 +1,259 @@
+@layer reset, controls, workspace, editor, lab, handoff;
+
+@layer reset {
+  :root {
+    color-scheme: light;
+    font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    color: #182d39;
+    background: #eaf0ed;
+    font-size: 14px;
+    --ink: #182d39;
+    --muted: #4e666b;
+    --border: #c9d7d3;
+    --paper: #fffefd;
+    --white: #fff;
+    --focus: #147675;
+    --navy: #162f3e;
+    --teal: #205d57;
+    --pale: #e8f2ef;
+    --warning: #7a4222;
+    --line: #e0e8e4;
+    --panel-radius: 14px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: inherit;
+    line-height: 1.15;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  [role="status"] {
+    overflow-wrap: anywhere;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+}
+
+@layer controls {
+  button {
+    min-height: 34px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    font-size: .86rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  button:enabled:hover {
+    border-color: var(--teal);
+    background: var(--pale);
+  }
+
+  button:disabled {
+    color: #687673;
+    background: #eef1ef;
+    cursor: default;
+  }
+
+  button.primary {
+    color: white;
+    border-color: var(--teal);
+    background: var(--teal);
+  }
+
+  button.primary:enabled:hover {
+    color: white;
+    background: #154a44;
+  }
+
+  button.quiet {
+    background: transparent;
+  }
+
+  button.link-button {
+    min-height: 30px;
+    padding: 4px 6px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--teal);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  select,
+  input:not([type="file"]),
+  textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    font-size: .86rem;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .field {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .field-label {
+    color: var(--muted);
+    font-size: .76rem;
+    font-weight: 700;
+  }
+
+  .help,
+  .empty {
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .metric {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f6f9f7;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+  }
+
+  .metric dt {
+    color: var(--muted);
+    font-size: .73rem;
+  }
+
+  .metric dd {
+    color: var(--ink);
+    font-family: system-ui, sans-serif;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    font-size: .96rem;
+    overflow-wrap: anywhere;
+  }
+
+  .data-table {
+    width: 100%;
+    border-spacing: 0;
+    text-align: left;
+    font-size: .8rem;
+  }
+
+  .data-table caption {
+    color: var(--muted);
+    text-align: left;
+    font-size: .76rem;
+    margin-bottom: 7px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .data-table th {
+    color: var(--muted);
+    background: #f5f8f6;
+  }
+
+  .data-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .panel-title h2 {
+    font-size: 1.12rem;
+  }
+
+  .panel-title p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: .81rem;
+  }
+
+  .startup-error {
+    margin: 12vh auto;
+    max-width: 42rem;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--panel-radius);
+  }
+}

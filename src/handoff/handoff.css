@@ -1,0 +1,159 @@
+@layer handoff {
+  .handoff-actions {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .handoff-dialog,
+  .reset-dialog {
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 9px 36px #16344845;
+  }
+
+  .handoff-dialog {
+    position: fixed;
+    inset: 12vh auto auto max(12px, calc((100vw - 650px) / 2));
+    width: min(650px, calc(100vw - 24px));
+    max-height: 76vh;
+    z-index: 5;
+    padding: 17px;
+  }
+
+  .handoff-dialog[open] {
+    display: grid;
+    grid-template-rows: auto auto auto auto auto minmax(7em, 1fr) auto;
+    gap: 9px;
+  }
+
+  .handoff-top,
+  .handoff-summary,
+  .handoff-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .handoff-dialog .field {
+    max-width: 17rem;
+  }
+
+  .handoff-summary {
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: var(--pale);
+    color: var(--teal);
+    font-size: .85rem;
+  }
+
+  .handoff-placement {
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  .handoff-scroll {
+    display: grid;
+    grid-template-columns: minmax(112px, .75fr) minmax(0, 2fr);
+    gap: 10px;
+    overflow: auto;
+    min-height: 0;
+    padding: 8px 4px 4px 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .handoff-scroll h3 {
+    margin-bottom: 8px;
+    font-size: .87rem;
+  }
+
+  .handoff-review {
+    grid-column: 1 / -1;
+    padding-top: 7px;
+    border-top: 1px solid var(--line);
+  }
+
+  .handoff-check-list {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  .handoff-resources {
+    padding-top: 8px;
+    font-size: .79rem;
+  }
+
+  .handoff-resources summary {
+    cursor: pointer;
+    color: var(--teal);
+    font-weight: 650;
+  }
+
+  .handoff-resources p {
+    margin-block: 6px;
+  }
+
+  .handoff-resources td:first-child {
+    max-width: 13rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .page-index {
+    list-style: none;
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    font-size: .76rem;
+  }
+
+  .page-index li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 5px;
+    padding: 5px;
+    border-radius: 5px;
+    background: #f5f8f6;
+  }
+
+  .handoff-footer {
+    justify-content: end;
+  }
+
+  .reset-dialog {
+    max-width: min(32rem, calc(100vw - 20px));
+    padding: 18px;
+  }
+
+  .reset-dialog::backdrop {
+    background: #142f3a88;
+  }
+
+  .reset-dialog p {
+    margin-block: 12px;
+  }
+
+  .dialog-actions {
+    display: flex;
+    justify-content: end;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  @media (max-width: 630px) {
+    .handoff-scroll {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+    }
+  }
+}
